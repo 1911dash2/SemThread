@@ -1,0 +1,403 @@
+version: 1
+domain: power_swap
+
+semantic_models:
+  - name: swap_order
+    label: "换电订单"
+    description: "用户完成电池更换履约产生的核心订单事实模型"
+    table: dws.dws_power_swap_order_1d
+    primary_entity: order_id
+    time_dimension: order_date
+    grain_type: summary
+    physical_hints:
+      storage_engine: paimon
+      partition_col: dt
+      bucket_cols:
+        - {col: city_code, type: INT}
+      sort_keys: [dt, city_code]
+    joins:
+      - name: city_dim
+        target_table: dim.dim_city_info
+        relationship: many_to_one
+        sql_on: "swap_order.city_code = city_dim.city_code"
+    dimensions:
+      - name: order_date
+        label: "订单日期"
+        type: time
+        expr: "swap_order.dt"
+        grains: [day, week, month]
+      - name: city
+        label: "城市"
+        synonyms: ["所属城市", "发生城市", "城市名称"]
+        type: categorical
+        expr: "city_dim.city_std_name"
+        lookup_binding:
+          dim_table: dim.dim_city_info
+          key_col: city_code
+          key_type: INT
+          label_col: city_std_name
+          alias_cols: [city_short_name]
+          strip_suffixes: ["市", "省"]
+          fact_foreign_key: city_code
+      - name: region
+        label: "大区"
+        synonyms: ["所属大区", "区域"]
+        type: categorical
+        expr: "city_dim.region_name"
+      - name: brand
+        label: "品牌"
+        synonyms: ["车型品牌", "用户品牌"]
+        type: categorical
+        expr: "swap_order.brand_code"
+        value_mappings:
+          "蔚来": "nio"
+          "乐道": "alps"
+          "onvo": "alps"
+    measures:
+      - name: swap_cnt
+        label: "换电次数"
+        agg: sum
+        expr: "swap_order.swap_order_cnt"
+      - name: total_energy_cnt
+        label: "加电总次数"
+        agg: sum
+        expr: "swap_order.swap_order_cnt + swap_order.public_charge_cnt"
+
+  - name: swap_complaint
+    label: "换电客诉工单"
+    description: "换电场景下受理的用户投诉与异常反馈工单事实模型"
+    table: dwd.dwd_power_swap_complaint_di
+    primary_entity: complaint_id
+    time_dimension: order_date
+    grain_type: summary
+    physical_hints:
+      storage_engine: iceberg
+      partition_col: create_dt
+      bucket_cols:
+        - {col: city_code, type: INT}
+    joins:
+      - name: city_dim
+        target_table: dim.dim_city_info
+        relationship: many_to_one
+        sql_on: "swap_complaint.city_code = city_dim.city_code"
+    dimensions:
+      - name: order_date
+        label: "日期"
+        type: time
+        expr: "swap_complaint.create_dt"
+        grains: [day, week, month]
+      - name: city
+        label: "城市"
+        type: categorical
+        expr: "city_dim.city_std_name"
+        lookup_binding:
+          dim_table: dim.dim_city_info
+          key_col: city_code
+          key_type: INT
+          label_col: city_std_name
+          alias_cols: [city_short_name]
+          strip_suffixes: ["市", "省"]
+          fact_foreign_key: city_code
+      - name: region
+        label: "大区"
+        type: categorical
+        expr: "city_dim.region_name"
+    measures:
+      - name: valid_complaint_cnt
+        label: "有效客诉单量"
+        agg: count_distinct
+        expr: "CASE WHEN swap_complaint.is_valid = 1 THEN swap_complaint.complaint_id END"
+      - name: order_linked_complaint_cnt
+        label: "订单归因客诉单量"
+        agg: count_distinct
+        expr: "CASE WHEN swap_complaint.is_valid = 1 THEN swap_complaint.order_id END"
+
+  - name: swap_rating
+    label: "换电服务评价"
+    description: "用户换电服务低分评价事实模型"
+    table: dwd.dwd_power_swap_rating_di
+    primary_entity: rating_id
+    time_dimension: order_date
+    grain_type: summary
+    physical_hints:
+      storage_engine: native
+      partition_col: dt
+      bucket_cols:
+        - {col: city_code, type: INT}
+    joins:
+      - name: city_dim
+        target_table: dim.dim_city_info
+        relationship: many_to_one
+        sql_on: "swap_rating.city_code = city_dim.city_code"
+    dimensions:
+      - name: order_date
+        label: "日期"
+        type: time
+        expr: "swap_rating.dt"
+        grains: [day, week, month]
+      - name: city
+        label: "城市"
+        type: categorical
+        expr: "city_dim.city_std_name"
+        lookup_binding:
+          dim_table: dim.dim_city_info
+          key_col: city_code
+          key_type: INT
+          label_col: city_std_name
+          alias_cols: [city_short_name]
+          strip_suffixes: ["市", "省"]
+          fact_foreign_key: city_code
+      - name: region
+        label: "大区"
+        type: categorical
+        expr: "city_dim.region_name"
+    measures:
+      - name: low_score_cnt
+        label: "低分评价单量"
+        agg: sum
+        expr: "swap_rating.low_score_cnt"
+
+  - name: swap_order_detail
+    label: "换电订单明细"
+    description: "单笔换电订单排队等待时长明细模型"
+    table: dwd.dwd_swap_order_detail
+    primary_entity: order_id
+    time_dimension: order_date
+    grain_type: detail
+    physical_hints:
+      storage_engine: native
+      partition_col: dt
+      bucket_cols:
+        - {col: city_code, type: INT}
+    joins:
+      - name: city_dim
+        target_table: dim.dim_city_info
+        relationship: many_to_one
+        sql_on: "swap_order_detail.city_code = city_dim.city_code"
+    dimensions:
+      - name: order_date
+        label: "订单日期"
+        type: time
+        expr: "swap_order_detail.dt"
+      - name: city
+        label: "城市"
+        type: categorical
+        expr: "city_dim.city_std_name"
+        lookup_binding:
+          dim_table: dim.dim_city_info
+          key_col: city_code
+          key_type: INT
+          label_col: city_std_name
+          alias_cols: [city_short_name]
+          strip_suffixes: ["市", "省"]
+          fact_foreign_key: city_code
+      - name: is_peak_hour
+        label: "是否高峰时段"
+        type: categorical
+        expr: "swap_order_detail.is_peak_hour"
+        value_type: INT
+    measures:
+      - name: detail_order_cnt
+        label: "明细单量"
+        agg: count
+        expr: "swap_order_detail.order_id"
+
+  - name: station_battery_snap
+    label: "换电站电池库存快照"
+    description: "换电站每日期末在库电池数量快照模型（半可加）"
+    table: dws.dws_station_battery_snap
+    primary_entity: station_id
+    time_dimension: order_date
+    grain_type: summary
+    physical_hints:
+      storage_engine: native
+      partition_col: dt
+      bucket_cols:
+        - {col: city_code, type: INT}
+    joins:
+      - name: city_dim
+        target_table: dim.dim_city_info
+        relationship: many_to_one
+        sql_on: "station_battery_snap.city_code = city_dim.city_code"
+    dimensions:
+      - name: order_date
+        label: "快照日期"
+        type: time
+        expr: "station_battery_snap.dt"
+      - name: city
+        label: "城市"
+        type: categorical
+        expr: "city_dim.city_std_name"
+        lookup_binding:
+          dim_table: dim.dim_city_info
+          key_col: city_code
+          key_type: INT
+          label_col: city_std_name
+          alias_cols: [city_short_name]
+          strip_suffixes: ["市", "省"]
+          fact_foreign_key: city_code
+    measures:
+      - name: battery_cnt
+        label: "在库电池数"
+        agg: sum
+        expr: "station_battery_snap.battery_cnt"
+        additivity: semi_additive
+        non_additive_dimension:
+          name: order_date
+          window_choice: last
+
+metrics:
+  - name: swap_cnt
+    label: "换电次数"
+    synonyms: ["换电单量", "换电订单数"]
+    description: "统计周期内完成的换电履约订单总次数"
+    type: simple
+    additivity: additive
+    composable_entity: city_period
+    time_alignment:
+      mode: period_occurrence
+    measure: swap_order.swap_cnt
+    status: certified
+    confidence: 0.99
+    owner: "energy_dw_team"
+    verified_queries:
+      - question: "11月各城市的换电次数"
+        dsl:
+          metrics: [swap_cnt]
+          dimensions: [city]
+          time_range: {start: "2026-11-01", end: "2026-11-30"}
+
+  - name: valid_complaint_cnt
+    label: "有效客诉单量"
+    synonyms: ["有效投诉单", "客诉单量"]
+    description: "统计周期内去重后的有效换电客诉工单数量"
+    type: simple
+    additivity: additive
+    composable_entity: city_period
+    time_alignment:
+      mode: period_occurrence
+    measure: swap_complaint.valid_complaint_cnt
+    status: certified
+    confidence: 0.99
+    owner: "voc_dw_team"
+
+  - name: low_score_cnt
+    label: "低分评价单量"
+    synonyms: ["差评单量"]
+    description: "统计周期内换电服务低分评价单量"
+    type: simple
+    additivity: additive
+    composable_entity: city_period
+    time_alignment:
+      mode: period_occurrence
+    measure: swap_rating.low_score_cnt
+    status: certified
+    confidence: 0.98
+    owner: "voc_dw_team"
+
+  - name: swap_habit_ratio
+    label: "换电习惯占比"
+    synonyms: ["换电比例", "换电占加电比重"]
+    description: "统计周期内用户换电次数占公共加电总次数（换电+公共充电）的比例"
+    type: ratio
+    additivity: non_additive
+    composable_entity: city_period
+    numerator: swap_order.swap_cnt
+    denominator: swap_order.total_energy_cnt
+    status: certified
+    confidence: 0.99
+    owner: "energy_dw_team"
+    verified_queries:
+      - question: "上个月各城市的换电习惯占比排名前5"
+        dsl:
+          metrics: [swap_habit_ratio]
+          dimensions: [city]
+          time_range: {start: "2026-11-01", end: "2026-11-30"}
+          order_by: [{field: swap_habit_ratio, dir: desc}]
+          limit: 5
+
+  - name: swap_complaint_rate
+    label: "换电当期受理万单客诉率"
+    synonyms: ["换电投诉率", "当期客诉比", "换电万单客诉率"]
+    description: "统计期内受理的有效客诉工单数与同期换电履约订单数之比（period_occurrence 口径）"
+    type: derived_ratio
+    additivity: non_additive
+    time_alignment:
+      mode: period_occurrence
+      complaint_time_col: swap_complaint.create_dt
+      order_time_col: swap_order.dt
+    composable_entity: city_period
+    immutable: true
+    numerator: swap_complaint.valid_complaint_cnt
+    denominator: swap_order.swap_cnt
+    scale_factor: 10000.0
+    status: certified
+    confidence: 0.98
+    owner: "voc_dw_team"
+    verified_queries:
+      - question: "查一下沪11月换电万单客诉率"
+        dsl:
+          metrics: [swap_complaint_rate]
+          dimensions: []
+          filters: [{dim: city, op: "=", val: "沪"}]
+          time_range: {start: "2026-11-01", end: "2026-11-30"}
+        expected_result_hint:
+          swap_complaint_rate: 100.0
+
+  - name: swap_order_cohort_complaint_rate
+    label: "换电履约订单7日归因客诉率"
+    synonyms: ["履约订单后续投诉率"]
+    description: "统计期内履约的换电订单在随后 7 日观察期内产生的关联客诉比例（cohort 队列口径）"
+    type: derived_ratio
+    additivity: non_additive
+    time_alignment:
+      mode: order_cohort
+      cohort_anchor_col: swap_order.dt
+      observation_window_days: 7
+    composable_entity: order_id
+    immutable: true
+    numerator: swap_complaint.order_linked_complaint_cnt
+    denominator: swap_order.swap_cnt
+    scale_factor: 10000.0
+    status: certified
+    confidence: 0.98
+    owner: "voc_dw_team"
+
+  - name: swap_owner_penetration_candidate
+    label: "换电车主渗透率(候选)"
+    synonyms: ["换电渗透率", "车主换电渗透率"]
+    description: "候选口径：换电次数占比或车主渗透占比（需业务点选确认）"
+    type: ratio
+    additivity: non_additive
+    numerator: swap_order.swap_cnt
+    denominator: swap_order.total_energy_cnt
+    status: candidate
+    confidence: 0.82
+    owner: "energy_dw_team"
+
+parameterized_metric_templates:
+  - name: swap_wait_duration_quantile
+    label: "换电等待时长分位分布"
+    synonyms: ["换电排队中位数", "换电耗时P90", "换电等待时长P50"]
+    description: "基于换电明细订单等待秒数计算受控分位数，仅允许按白名单维度过滤"
+    source_model: swap_order_detail
+    grain_type: detail
+    additivity: non_additive
+    raw_col: wait_seconds
+    is_parameterized_template: true
+    allowed_filter_dims: [city, is_peak_hour]
+    allowed_quantiles: [0.5, 0.9, 0.95]
+    status: certified
+    owner: "energy_dw_team"
+    verified_queries:
+      - question: "查一下上海高峰时段换电排队等待时长P50"
+        dsl:
+          metrics: [swap_wait_duration_quantile]
+          dimensions: []
+          quantile: 0.5
+          filter_modifiers:
+            - {dim: city, op: "=", val: "上海"}
+            - {dim: is_peak_hour, op: "=", val: 1}
+          time_range: {start: "2026-11-01", end: "2026-11-30"}
+        expected_result_hint:
+          swap_wait_duration_quantile: 180.0

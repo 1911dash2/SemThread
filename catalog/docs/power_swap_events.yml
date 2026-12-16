@@ -1,0 +1,14 @@
+version: 1
+domain: power_swap
+
+business_docs:
+  - doc_id: doc_power_swap_nov_policy
+    title: "2026年11月华东区高峰换电引导与补贴政策说明"
+    effective_date: "2026-11-05"
+    tags: ["换电", "客诉", "高峰", "上海", "补贴"]
+    content: "2026年11月起上海及华东重点站点上线分时电价引导补贴，高峰期换电排队订单同比增长22%，同步伴随部分老旧二代站排队时长与引导标识类客诉小幅上升。"
+  - doc_id: doc_power_swap_gen3_upgrade
+    title: "三代换电站电池扩容及运维巡检公告"
+    effective_date: "2026-11-12"
+    tags: ["电池", "库存", "三代站", "等待时长"]
+    content: "11月中旬起上海、杭州三代换电站完成满电电池包增配，高峰期单站平均等待时长P50稳定在180秒左右。"

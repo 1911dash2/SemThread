@@ -1,0 +1,33 @@
+catalog_dir: ./catalog
+runtime_dir: ./.semthread
+default_datasource: demo_warehouse
+
+datasources:
+  demo_warehouse:
+    dialect: duckdb # Supported: trino | doris | starrocks | spark | hive | duckdb | postgres
+    dsn: ./.semthread/demo.duckdb
+    timeout_seconds: 30.0
+
+  # Example production Doris / Trino datasource:
+  # prod_doris:
+  #   dialect: doris
+  #   dsn: "mysql+pymysql://readonly:${WAREHOUSE_PASS}@doris-fe:9030/analytics"
+
+search:
+  provider: local # Switch to 'elasticsearch' for production ES 8.x+ RRF
+  es_url: "${SEMTHREAD_ES_URL:-http://localhost:9200}"
+  es_index: semthread_semantic_objects
+  es_docs_index: semthread_business_docs
+
+llm:
+  provider: auto # Uses 'openai' when api_key is non-empty, otherwise offline 'heuristic'
+  base_url: "${SEMTHREAD_LLM_BASE_URL:-https://api.openai.com/v1}"
+  api_key: "${SEMTHREAD_LLM_API_KEY:-}"
+  chat_model: gpt-4o-mini
+  embedding_model: text-embedding-3-small
+  embedding_dim: 128
+
+token_secret: "semthread-stateless-secret"
+artifact_row_threshold: 50
+host: 0.0.0.0
+port: 8000
