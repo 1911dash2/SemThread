@@ -1,181 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440">
   <defs>
-    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#E2E8F0"/>
     </pattern>
-    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
     </filter>
-    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
     </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
     </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
     </marker>
-    <marker id="arrowDipUp" viewBox="0 0 12 12" refX="6" refY="2" markerWidth="9" markerHeight="9" orient="0">
+    <marker id="arrDipUp" viewBox="0 0 12 12" refX="6" refY="2" markerWidth="9" markerHeight="9" orient="0">
       <path d="M 1 11 L 6 2 L 11 11 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1200" height="560" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="1198" height="558" rx="15" fill="url(#dotGrid)"/>
-  <text x="40" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">在线查询五路分流与双轨制 (Track-1 / Track-2) 数据流图</text>
-  <text x="40" y="59" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">宽进严出：ES 8.x+ / 本地 RRF 召回 Top-8 -&gt; 主 LLM 公式级决策 -&gt; 确定性编译 (85%~90%) 或 AST 安检黄牌兜底 (10%~15%)</text>
-  <rect x="1055" y="26" width="105" height="24" rx="12" fill="#D97706" fill-opacity="0.12" stroke="#D97706" stroke-width="1"/><circle cx="1067" cy="38" r="4" fill="#D97706"/><text x="1077" y="42" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#D97706">Track-2 兜底</text><rect x="953" y="26" width="92" height="24" rx="12" fill="#0284C7" fill-opacity="0.12" stroke="#0284C7" stroke-width="1"/><circle cx="965" cy="38" r="4" fill="#0284C7"/><text x="975" y="42" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#0284C7">澄清消歧</text><rect x="838" y="26" width="105" height="24" rx="12" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1"/><circle cx="850" cy="38" r="4" fill="#059669"/><text x="860" y="42" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#059669">Track-1 主干</text>
-  <line x1="40" y1="72" x2="1160" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="0" y="0" width="1120" height="440" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1118" height="438" rx="15" fill="url(#dotGrid)"/>
+  <text x="36" y="34" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#0F172A">在线查询五路分流与双轨制数据流</text>
+  <text x="36" y="53" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#64748B">Top-8 宽召回 -&gt; 主 LLM 公式级决策 -&gt; 确定性编译 (85%~90%) 或 AST 安检黄牌兜底 (10%~15%)</text>
+  <rect x="983" y="22" width="101" height="22" rx="11" fill="#D97706" fill-opacity="0.1" stroke="#D97706" stroke-width="1"/><circle cx="994" cy="33" r="3.5" fill="#D97706"/><text x="1003" y="37" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#D97706">Track 2 兜底</text><rect x="891" y="22" width="84" height="22" rx="11" fill="#0284C7" fill-opacity="0.1" stroke="#0284C7" stroke-width="1"/><circle cx="902" cy="33" r="3.5" fill="#0284C7"/><text x="911" y="37" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#0284C7">无状态澄清</text><rect x="782" y="22" width="101" height="22" rx="11" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="1"/><circle cx="793" cy="33" r="3.5" fill="#059669"/><text x="802" y="37" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#059669">Track 1 主干</text>
+  <line x1="36" y1="64" x2="1084" y2="64" stroke="#E2E8F0" stroke-width="1"/>
 
-<g filter="url(#cardShadow)">
-  <rect x="36" y="108" width="220" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 46 108 L 246 108 Q 256 108 256 112 L 36 112 Q 36 108 46 108 Z" fill="#334155"/>
-  <text x="50" y="129" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. 用户 / Agent 请求</text>
-  <text x="50" y="147" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">POST /v1/ask 或 MCP 调用</text>
-  <text x="50" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">携带 TenantContext (RBAC/RLS)</text>
-  <rect x="48" y="170" width="75" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="55" y="182.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">AskRequest</text>
+<g filter="url(#softShadow)">
+  <rect x="36" y="98" width="200" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="46" y="113.0" width="32" height="32" rx="8" fill="#334155" fill-opacity="0.1"/>
+<g transform="translate(52,119.0)" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g>
+  <text x="86" y="126.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">1. 用户请求</text>
+  <text x="86" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">自然语言 + 租户</text>
 </g>
-<line x1="146" y1="194" x2="146" y2="228" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<g filter="url(#cardShadow)">
-  <rect x="36" y="232" width="220" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 46 232 L 246 232 Q 256 232 256 236 L 36 236 Q 36 232 46 232 Z" fill="#2563EB"/>
-  <text x="50" y="253" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. Stage 1 混合检索</text>
-  <text x="50" y="271" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">业务词典 BM25 + 向量 RRF</text>
-  <text x="50" y="286" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">仅召回 sql_template_valid=true</text>
-  <rect x="48" y="304" width="134" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="55" y="316.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">Top-8 Enriched Cards</text>
+<line x1="136" y1="160" x2="136" y2="190" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+<g filter="url(#softShadow)">
+  <rect x="36" y="194" width="200" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="46" y="210.0" width="32" height="32" rx="8" fill="#2563EB" fill-opacity="0.1"/>
+<g transform="translate(52,216.0)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5"/><line x1="13" y1="13" x2="17" y2="17"/></g>
+  <text x="86" y="223.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">2. RRF 混合检索</text>
+  <text x="86" y="239.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">Top-8 富化卡片</text>
 </g>
-<line x1="146" y1="328" x2="146" y2="362" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<g filter="url(#cardShadow)">
-  <rect x="36" y="366" width="220" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 46 366 L 246 366 Q 256 366 256 370 L 36 370 Q 36 366 46 366 Z" fill="#6366F1"/>
-  <text x="50" y="387" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">3. 主 LLM 五路公式决策</text>
-  <text x="50" y="405" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">核对中文分子分母公式</text>
-  <text x="50" y="420" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">核对 allowed_dimensions</text>
-  <text x="50" y="435" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">拒绝盲信 Top-1 与自由写SQL</text>
-  <rect x="48" y="470" width="104" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="55" y="482.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">RoutingDecision</text>
+<line x1="136" y1="258" x2="136" y2="288" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+<g filter="url(#softShadow)">
+  <rect x="36" y="292" width="200" height="68" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="46" y="310.0" width="32" height="32" rx="8" fill="#6366F1" fill-opacity="0.1"/>
+<g transform="translate(52,316.0)" fill="none" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="10" cy="15" r="2"/><path d="M7 5h6M6 7l3 6M14 7l-3 6"/></g>
+  <text x="86" y="323.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">3. LLM 五路决策</text>
+  <text x="86" y="339.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">公式级消歧选路</text>
 </g>
-<rect x="296" y="88" width="600" height="142" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4"/>
-<text x="312" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">轨一 · Track-1 确定性编译主干 (覆盖 85%~90% 高频查数 · Zero-LLM 编译)</text>
-<g filter="url(#cardShadow)">
-  <rect x="312" y="120" width="174" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 322 120 L 476 120 Q 486 120 486 124 L 312 124 Q 312 120 322 120 Z" fill="#059669"/>
-  <text x="326" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">极简 Semantic DSL</text>
-  <text x="326" y="159" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">仅输出指标/维度/过滤</text>
-  <text x="326" y="174" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">或合法双原子组合请求</text>
-  <rect x="324" y="194" width="122" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="331" y="206.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">FILL_DSL / COMPOSE</text>
+<rect x="278" y="84" width="570" height="102" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+<text x="294" y="103" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#047857">Track 1 · 确定性编译主干 (85%~90%)</text>
+<g filter="url(#softShadow)">
+  <rect x="294" y="114" width="166" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="304" y="126.0" width="32" height="32" rx="8" fill="#059669" fill-opacity="0.1"/>
+<g transform="translate(310,132.0)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 7 3 10 7 13"/><polyline points="13 7 17 10 13 13"/><line x1="11" y1="5" x2="9" y2="15"/></g>
+  <text x="344" y="139.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">极简 DSL</text>
+  <text x="344" y="155.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">零表名 · 零 SQL</text>
 </g>
-<line x1="486" y1="169" x2="508" y2="169" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
-<g filter="url(#cardShadow)">
-  <rect x="512" y="120" width="176" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 522 120 L 678 120 Q 688 120 688 124 L 512 124 Q 512 120 522 120 Z" fill="#059669"/>
-  <text x="526" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">水印与权限注入</text>
-  <text x="526" y="159" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">T-1 分区水位自动对齐</text>
-  <text x="526" y="174" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">RBAC 鉴权 + RLS 强注入</text>
-  <rect x="524" y="194" width="128" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="531" y="206.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">TimeResolver &amp; Auth</text>
+<line x1="460" y1="142" x2="480" y2="142" stroke="#059669" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+<g filter="url(#softShadow)">
+  <rect x="484" y="114" width="166" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="494" y="126.0" width="32" height="32" rx="8" fill="#059669" fill-opacity="0.1"/>
+<g transform="translate(500,132.0)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l6 3v5c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V5l6-3z"/><polyline points="7.5 10 9.5 12 13 8"/></g>
+  <text x="534" y="139.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">水位 &amp; RLS</text>
+  <text x="534" y="155.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">T-1 对齐 · 鉴权</text>
 </g>
-<line x1="688" y1="169" x2="710" y2="169" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
-<g filter="url(#cardShadow)">
-  <rect x="714" y="120" width="168" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 724 120 L 872 120 Q 882 120 882 124 L 714 124 Q 714 120 724 120 Z" fill="#059669"/>
-  <text x="728" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">sqlglot 5步+6算子</text>
-  <text x="728" y="159" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">拆CTE·Spine对齐</text>
-  <text x="728" y="174" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">Zero-Join·裸分桶内推</text>
-  <rect x="726" y="194" width="98" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="733" y="206.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">Executable SQL</text>
+<line x1="650" y1="142" x2="670" y2="142" stroke="#059669" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+<g filter="url(#softShadow)">
+  <rect x="674" y="114" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="684" y="126.0" width="32" height="32" rx="8" fill="#059669" fill-opacity="0.1"/>
+<g transform="translate(690,132.0)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="13" y="3" width="4" height="4" rx="1"/><rect x="8" y="13" width="4" height="4" rx="1"/><path d="M5 7v3h10V7M10 10v3"/></g>
+  <text x="724" y="139.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">sqlglot 编译</text>
+  <text x="724" y="155.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">Zero-Join</text>
 </g>
-<rect x="296" y="242" width="600" height="114" rx="12" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.4"/>
-<text x="312" y="262" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0369A1">无状态澄清与越界拦截 (服务端零 Session 存储)</text>
-<g filter="url(#cardShadow)">
-  <rect x="312" y="272" width="268" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 322 272 L 570 272 Q 580 272 580 276 L 312 276 Q 312 272 322 272 Z" fill="#0284C7"/>
-  <text x="326" y="293" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">多口径撞车 / 维度越界</text>
-  <text x="326" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">签发 HMAC 澄清令牌并返回点选卡</text>
-  <rect x="324" y="322" width="81" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="331" y="334.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">ASK_CLARIFY</text>
+<rect x="278" y="200" width="570" height="92" rx="12" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/>
+<text x="294" y="219" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0369A1">无状态澄清与越界保护</text>
+<g filter="url(#softShadow)">
+  <rect x="294" y="228" width="250" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="304" y="238.0" width="32" height="32" rx="8" fill="#0284C7" fill-opacity="0.1"/>
+<g transform="translate(310,244.0)" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g>
+  <text x="344" y="251.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">多口径 / 越界反问</text>
+  <text x="344" y="267.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">HMAC 澄清令牌</text>
 </g>
-<line x1="580" y1="309" x2="608" y2="309" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
-<g filter="url(#cardShadow)">
-  <rect x="612" y="272" width="270" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 622 272 L 872 272 Q 882 272 882 276 L 612 276 Q 612 272 622 272 Z" fill="#0284C7"/>
-  <text x="626" y="293" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">用户点选确认 &amp; 飞轮沉淀</text>
-  <text x="626" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">带回 token+fqn 编译 + 同义词提案</text>
-  <rect x="624" y="322" width="92" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="631" y="334.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">synonym_patch</text>
+<line x1="544" y1="254" x2="574" y2="254" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+<g filter="url(#softShadow)">
+  <rect x="578" y="228" width="256" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="588" y="238.0" width="32" height="32" rx="8" fill="#0284C7" fill-opacity="0.1"/>
+<g transform="translate(594,244.0)" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><polyline points="7 10 9 12 13 8"/></g>
+  <text x="628" y="251.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">点选确认 &amp; 沉淀</text>
+  <text x="628" y="267.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">自动生成同义词补丁</text>
 </g>
-<rect x="296" y="368" width="600" height="164" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
-<text x="312" y="388" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B45309">轨二 · Track-2 受控探索兜底 (覆盖 10%~15% 长尾 · 六道 AST 硬护栏)</text>
-<g filter="url(#cardShadow)">
-  <rect x="312" y="400" width="174" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 322 400 L 476 400 Q 486 400 486 404 L 312 404 Q 312 400 322 400 Z" fill="#D97706"/>
-  <text x="326" y="421" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">注入 Schema &amp; 关联图</text>
-  <text x="326" y="439" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">复用权威表与同层Join</text>
-  <text x="326" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">严禁把血缘表拼进SQL</text>
-  <rect x="324" y="474" width="110" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="331" y="486.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">REJECT_TO_TRACK2</text>
+<rect x="278" y="306" width="570" height="114" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+<text x="294" y="325" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#B45309">Track 2 · 受控兜底 (10%~15%)</text>
+<g filter="url(#softShadow)">
+  <rect x="294" y="336" width="166" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="304" y="348.0" width="32" height="32" rx="8" fill="#D97706" fill-opacity="0.1"/>
+<g transform="translate(310,354.0)" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="13" y="3" width="4" height="4" rx="1"/><rect x="8" y="13" width="4" height="4" rx="1"/><path d="M5 7v3h10V7M10 10v3"/></g>
+  <text x="344" y="361.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">探索 SQL</text>
+  <text x="344" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">仅同层合法 Join</text>
 </g>
-<line x1="486" y1="449" x2="508" y2="449" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
-<g filter="url(#cardShadow)">
-  <rect x="512" y="400" width="176" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 522 400 L 678 400 Q 688 400 688 404 L 512 404 Q 512 400 522 400 Z" fill="#D97706"/>
-  <text x="526" y="421" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">六道 AST 安检员</text>
-  <text x="526" y="439" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">只读/LIMIT/分区/分桶</text>
-  <text x="526" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">禁双事实裸连+PII拦截</text>
-  <rect x="524" y="474" width="86" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="531" y="486.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">guardrail.py</text>
+<line x1="460" y1="364" x2="480" y2="364" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+<g filter="url(#softShadow)">
+  <rect x="484" y="336" width="166" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="494" y="348.0" width="32" height="32" rx="8" fill="#D97706" fill-opacity="0.1"/>
+<g transform="translate(500,354.0)" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l6 3v5c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V5l6-3z"/><polyline points="7.5 10 9.5 12 13 8"/></g>
+  <text x="534" y="361.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">AST 六道安检</text>
+  <text x="534" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">禁裸连 · PII</text>
 </g>
-<line x1="688" y1="449" x2="710" y2="449" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
-<g filter="url(#cardShadow)">
-  <rect x="714" y="400" width="168" height="98" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 724 400 L 872 400 Q 882 400 882 404 L 714 404 Q 714 400 724 400 Z" fill="#D97706"/>
-  <text x="728" y="421" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">黄牌执行 &amp; 审计回流</text>
-  <text x="728" y="439" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">强制挂【非官方】黄牌</text>
-  <text x="728" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">记录审计池待飞轮聚类</text>
-  <rect x="726" y="474" width="128" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="733" y="486.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">yellow_card_warning</text>
+<line x1="650" y1="364" x2="670" y2="364" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+<g filter="url(#softShadow)">
+  <rect x="674" y="336" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="684" y="348.0" width="32" height="32" rx="8" fill="#D97706" fill-opacity="0.1"/>
+<g transform="translate(690,354.0)" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 2 4 11 10 11 9 18 16 9 10 9 11 2"/></g>
+  <text x="724" y="361.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">黄牌执行</text>
+  <text x="724" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">非官方口径提醒</text>
 </g>
-<rect x="516" y="506" width="168" height="16" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/><text x="600" y="517.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#92400E">SELF_HEAL_REWRITE ≤ 2轮无损重写</text>
-<path d="M 256 392 L 276 392 L 276 169 L 308 169" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
-<path d="M 256 428 L 284 428 L 284 309 L 308 309" fill="none" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
-<path d="M 256 462 L 308 462" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
-<g filter="url(#cardShadow)">
-  <rect x="936" y="114" width="228" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 946 114 L 1154 114 Q 1164 114 1164 118 L 936 118 Q 936 114 946 114 Z" fill="#0F766E"/>
-  <text x="950" y="135" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">4. 多方言执行 &amp; 缓存</text>
-  <text x="950" y="153" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">DuckDB / Trino / Doris 等</text>
-  <text x="950" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">TTL 缓存命中直接秒回</text>
-  <text x="950" y="183" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">透传 semantic_version_id</text>
-  <rect x="948" y="204" width="104" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="955" y="216.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">QueryEnginePort</text>
+<text x="567" y="408" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#B45309">Reflection 自愈 ≤ 2轮</text>
+<path d="M 236 312 L 256 312 L 256 142 L 290 142" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+<path d="M 236 326 L 264 326 L 264 254 L 290 254" fill="none" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+<path d="M 236 342 L 264 342 L 264 364 L 290 364" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+<g filter="url(#softShadow)">
+  <rect x="890" y="114" width="194" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="900" y="129.0" width="32" height="32" rx="8" fill="#0F766E" fill-opacity="0.1"/>
+<g transform="translate(906,135.0)" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></g>
+  <text x="940" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">4. 引擎执行</text>
+  <text x="940" y="158.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">7方言 · TTL 缓存</text>
 </g>
-<line x1="1050" y1="228" x2="1050" y2="262" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<g filter="url(#cardShadow)">
-  <rect x="936" y="266" width="228" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 946 266 L 1154 266 Q 1164 266 1164 270 L 936 270 Q 936 266 946 266 Z" fill="#0284C7"/>
-  <text x="950" y="287" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">5. 大结果指针隔离</text>
-  <text x="950" y="305" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">&gt; 50 行明细落盘隔离</text>
-  <text x="950" y="320" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">返回只读 /artifacts/D_xxx</text>
-  <text x="950" y="335" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">防万行明细撑爆 LLM 上下文</text>
-  <rect x="948" y="356" width="116" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="955" y="368.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">FileArtifactStore</text>
+<line x1="987" y1="176" x2="987" y2="210" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+<g filter="url(#softShadow)">
+  <rect x="890" y="214" width="194" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="900" y="229.0" width="32" height="32" rx="8" fill="#0284C7" fill-opacity="0.1"/>
+<g transform="translate(906,235.0)" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h6l4 4v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M12 3v4h4M8 11h5M8 14h5"/></g>
+  <text x="940" y="242.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">5. 结果隔离</text>
+  <text x="940" y="258.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">&gt;50行落盘指针</text>
 </g>
-<line x1="1050" y1="380" x2="1050" y2="414" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
-<g filter="url(#cardShadow)">
-  <rect x="936" y="418" width="228" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-  <path d="M 946 418 L 1154 418 Q 1164 418 1164 422 L 936 422 Q 936 418 946 418 Z" fill="#6366F1"/>
-  <text x="950" y="439" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">6. 隔离文档库归因</text>
-  <text x="950" y="457" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">检索 idx_business_docs</text>
-  <text x="950" y="472" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">附带政策补贴与口径徽章</text>
-  <text x="950" y="487" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.2" fill="#475569">只解读背景, 绝不干扰取数</text>
-  <rect x="948" y="508" width="110" height="18" rx="4" fill="#EFF6FF"/>
-  <text x="955" y="520.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#1D4ED8">attribution_docs</text>
+<line x1="987" y1="276" x2="987" y2="310" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+<g filter="url(#softShadow)">
+  <rect x="890" y="314" width="194" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="900" y="329.0" width="32" height="32" rx="8" fill="#6366F1" fill-opacity="0.1"/>
+<g transform="translate(906,335.0)" fill="none" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+  <text x="940" y="342.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.8" font-weight="700" fill="#0F172A">6. 文档归因</text>
+  <text x="940" y="358.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">隔离业务背景库</text>
 </g>
-<path d="M 882 169 L 932 169" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
-<path d="M 882 449 L 912 449 L 912 196 L 932 196" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+<path d="M 834 142 L 886 142" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+<path d="M 834 364 L 864 364 L 864 156 L 886 156" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
 </svg>
