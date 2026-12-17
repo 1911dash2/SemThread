@@ -14,6 +14,21 @@
 
 ---
 
+## 定位与上层 Agent 集成模式
+
+SemThread 并非通用的多轮对话机器人，而是面向复杂业务 Agent 的**外挂式语义层插件 / 数据查询底座**（对标 Cube / dbt Semantic Layer，针对 AI Agent 原生优化）：
+
+* **职责边界**：**上层复杂 Agent 负责“想”**（管理长对话历史、指代消解、复杂任务拆解与最终归因汇报）；**SemThread 负责“算得准、查得稳”**（无状态单次查数，保证口径不漂移、Join 不扇出、方言确定、权限与 PII 不越界）。
+* **两种接入方式**：
+  1. **粗粒度托管模式（REST `POST /v1/ask`）**：适合轻量或固定工作流型 Agent。上层只需传入拆解好的单个自然语言子问题，SemThread 内部自动完成「混合检索 → LLM 五路决策 → 编译/安检 → 执行」。
+  2. **细粒度工具链模式（MCP Server：`POST /v1/mcp` / stdio）**：适合本身已具备强推理与规划能力的复杂 Agent。上层 Agent 直接挂载并按**三级渐进式披露**调用原子工具，**SemThread 内部不走对话大模型路由（Zero-LLM），无双重 LLM 耗时与超时叠加风险**：
+     * `discover_semantic_cards`：检索 Top-8 约 150 字富化指标卡片（极低 Token 消耗）；
+     * `inspect_semantic_contract`：按需展开目标指标的完整契约、允许维度与 Join 边；
+     * `compile_semantic_dsl` / `execute_semantic_query`：提交结构化 `SemanticDSL`，确定性编译并安全执行；
+     * `execute_guarded_track2`：长尾探索 SQL 走六道 AST 安检与跨 CTE PII 污点拦截执行。
+
+---
+
 ## 产品全景架构
 
 ### 1. 四层六边形分层架构（依赖倒置 DIP）
@@ -63,6 +78,7 @@ semthread serve
 2. [YAML 语义契约编写与建模手册](docs/guides/02_YAML语义契约编写与建模手册.md)
 3. [大数据平台多引擎与 ES 8.x+ 生产部署指南](docs/guides/03_大数据平台多引擎与ES8生产部署指南.md)
 4. [REST API 与 MCP Agent 集成开发手册](docs/guides/04_REST_API与MCP_Agent集成开发手册.md)
+5. [后续演进与可优化方向](docs/guides/05_后续演进与可优化方向.md)
 
 ### 原始架构设计蓝图
 * [面向 Agent 的大数据平台语义层：工业界范式与平台化设计](docs/面向Agent的大数据平台语义层_工业界范式与平台化设计.md)
